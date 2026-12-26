@@ -1,5 +1,6 @@
 import { useSeite } from './navigation'
 import { Einstellungen } from './seiten/Einstellungen'
+import { Haengen } from './seiten/Haengen'
 import { Rahmen } from './seiten/Rahmen'
 import { Start } from './seiten/Start'
 import { SpeicherAnbieter } from './speicher'
@@ -7,7 +8,7 @@ import { SpeicherAnbieter } from './speicher'
 function Inhalt() {
   switch (useSeite()) {
     case 'haengen':
-      return <Rahmen titel="Ich hänge">{null}</Rahmen>
+      return <Haengen />
     case 'abend':
       return <Rahmen titel="Abendabgleich">{null}</Rahmen>
     case 'situation':

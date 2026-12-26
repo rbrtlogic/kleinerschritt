@@ -177,3 +177,68 @@ summary {
   padding: calc(var(--abstand) + env(safe-area-inset-top)) var(--abstand) 0;
   font-weight: 600;
 }
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+label {
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+
+textarea,
+input[type='text'] {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border: 1px solid var(--rand);
+  border-radius: 14px;
+  background: var(--flaeche);
+  resize: none;
+}
+
+textarea {
+  field-sizing: content;
+  min-height: 92px;
+  max-height: 40vh;
+}
+
+.markierbar {
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+.riesig {
+  min-height: 68px;
+  font-size: 1.3rem;
+}
+
+.unten {
+  margin-top: auto;
+}
+
+.mitte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--abstand);
+  text-align: center;
+}
+
+.schritt {
+  font-size: 1.4rem;
+  font-weight: 600;
+  white-space: pre-line;
+}
+
+.uhr {
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
