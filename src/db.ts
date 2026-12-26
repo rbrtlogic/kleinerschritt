@@ -31,17 +31,25 @@ export async function ladeAlles(db: Datenbank): Promise<Daten> {
   return { aufgaben, eimer, haenger: haenger ?? LEERER_HAENGER }
 }
 
-export async function speichereAufgabe(db: Datenbank, aufgabe: Aufgabe): Promise<void> {
-  await db.put('aufgaben', aufgabe)
+/**
+ * Schreibt einen Eintrag und schließt die Transaktion sofort ab, statt auf den Browser zu warten.
+ * So bleibt er auch erhalten, wenn die App direkt danach beendet wird.
+ */
+async function schreibe<N extends 'aufgaben' | 'eimer' | 'haenger'>(
+  db: Datenbank,
+  ablage: N,
+  wert: Schema[N]['value'],
+  schluessel?: string,
+): Promise<void> {
+  const tx = db.transaction(ablage, 'readwrite')
+  const vorgang = tx.store.put(wert, schluessel)
+  tx.commit()
+  await Promise.all([vorgang, tx.done])
 }
 
-export async function speichereEimer(db: Datenbank, wert: EimerWert): Promise<void> {
-  await db.put('eimer', wert)
-}
-
-export async function speichereHaenger(db: Datenbank, haenger: Haenger): Promise<void> {
-  await db.put('haenger', haenger, AKTUELL)
-}
+export const speichereAufgabe = (db: Datenbank, aufgabe: Aufgabe) => schreibe(db, 'aufgaben', aufgabe)
+export const speichereEimer = (db: Datenbank, wert: EimerWert) => schreibe(db, 'eimer', wert)
+export const speichereHaenger = (db: Datenbank, haenger: Haenger) => schreibe(db, 'haenger', haenger, AKTUELL)
 
 /** Ersetzt alles in einer einzigen Transaktion: Entweder klappt alles, oder es bleibt, wie es war. */
 export async function ersetzeAlles(db: Datenbank, daten: Daten): Promise<void> {

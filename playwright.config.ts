@@ -5,6 +5,8 @@ const adresse = 'http://localhost:4173/unterordner/'
 
 export default defineConfig({
   testDir: 'tests/ablauf',
+  timeout: 10_000,
+  fullyParallel: true,
   use: {
     baseURL: adresse,
     viewport: { width: 360, height: 740 },
@@ -14,7 +16,7 @@ export default defineConfig({
     timezoneId: 'Europe/Berlin',
   },
   webServer: {
-    command: 'npx vite preview --port 4173 --strictPort --base /unterordner/',
+    command: 'node_modules/.bin/vite preview --port 4173 --strictPort --base /unterordner/',
     url: adresse,
   },
 })

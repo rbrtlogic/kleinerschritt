@@ -242,3 +242,99 @@ textarea {
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
+
+.liste {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liste .karte {
+  gap: 10px;
+  padding: 12px;
+}
+
+.klein {
+  font-size: 0.85rem;
+}
+
+.titel {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.wahlen,
+.zeiten {
+  display: grid;
+  /* Vier nebeneinander. Bei großer Systemschrift bricht die Reihe um, statt Text abzuschneiden. */
+  grid-template-columns: repeat(auto-fit, minmax(4.6em, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.8rem;
+}
+
+.wahl {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 1px solid var(--rand);
+  border-radius: 12px;
+  background: var(--grund);
+  font-weight: 600;
+}
+
+.zeiten .wahl {
+  font-size: 1rem;
+}
+
+.wahl[aria-pressed='true'],
+.wahl:has(:checked) {
+  border-color: var(--akzent);
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.wahl:has(:focus-visible) {
+  outline: 3px solid var(--akzent);
+  outline-offset: 2px;
+}
+
+.zeile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zeile .wahl {
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.zeilentext {
+  flex: 1;
+}
+
+summary {
+  padding: 12px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nur-vorlesen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  appearance: none;
+}

@@ -1,4 +1,5 @@
 import { useSeite } from './navigation'
+import { Abend } from './seiten/Abend'
 import { Einstellungen } from './seiten/Einstellungen'
 import { Haengen } from './seiten/Haengen'
 import { Rahmen } from './seiten/Rahmen'
@@ -10,7 +11,7 @@ function Inhalt() {
     case 'haengen':
       return <Haengen />
     case 'abend':
-      return <Rahmen titel="Abendabgleich">{null}</Rahmen>
+      return <Abend />
     case 'situation':
       return <Rahmen titel="Situation">{null}</Rahmen>
     case 'einstellungen':
