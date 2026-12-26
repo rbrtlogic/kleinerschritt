@@ -2,7 +2,7 @@ import { useSeite } from './navigation'
 import { Abend } from './seiten/Abend'
 import { Einstellungen } from './seiten/Einstellungen'
 import { Haengen } from './seiten/Haengen'
-import { Rahmen } from './seiten/Rahmen'
+import { Situation } from './seiten/Situation'
 import { Start } from './seiten/Start'
 import { SpeicherAnbieter } from './speicher'
 
@@ -13,7 +13,7 @@ function Inhalt() {
     case 'abend':
       return <Abend />
     case 'situation':
-      return <Rahmen titel="Situation">{null}</Rahmen>
+      return <Situation />
     case 'einstellungen':
       return <Einstellungen />
     default:

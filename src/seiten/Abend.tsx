@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import {
   entscheide,
   faellige,
@@ -12,6 +12,7 @@ import { TAGESZEITEN, type Aufgabe, type Tageszeit } from '../logik/typen'
 import { tagLang, tagPlus, tagVon } from '../logik/zeit'
 import { zumStart } from '../navigation'
 import { useSpeicher } from '../speicher'
+import { useJetzt } from '../uhr'
 import { Rahmen } from './Rahmen'
 
 // "Morgens" statt "Morgen", damit es nicht mit dem Knopf "Morgen" (nächster Tag) verwechselt wird.
@@ -25,7 +26,7 @@ const WAHLEN: [Wahl, string][] = [
 ]
 
 export function Abend() {
-  const heute = useHeute()
+  const heute = tagVon(useJetzt(60_000))
   // Der Schlüssel sorgt dafür, dass ein neuer Tag auch bei offener App frisch beginnt.
   return (
     <Rahmen titel="Abendabgleich">
@@ -217,15 +218,4 @@ function Zeile({ aufgabe, children }: { aufgabe: Aufgabe; children: ReactNode })
       {children}
     </li>
   )
-}
-
-/** Der heutige Tag, neu bestimmt, sobald die App wieder in den Vordergrund kommt. */
-function useHeute(): string {
-  const [heute, setHeute] = useState(() => tagVon(Date.now()))
-  useEffect(() => {
-    const neu = () => setHeute(tagVon(Date.now()))
-    document.addEventListener('visibilitychange', neu)
-    return () => document.removeEventListener('visibilitychange', neu)
-  }, [])
-  return heute
 }

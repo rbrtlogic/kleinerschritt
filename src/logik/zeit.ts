@@ -34,8 +34,3 @@ export function istTag(wert: unknown): wert is string {
 export function tagLang(tag: string): string {
   return mittags(tag).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })
 }
-
-/** "26.12." */
-export function tagKurz(tag: string): string {
-  return mittags(tag).toLocaleDateString('de-DE', { day: 'numeric', month: 'numeric' })
-}

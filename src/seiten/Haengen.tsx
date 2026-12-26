@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { teileText } from '../geraet'
 import { frageText } from '../logik/frage'
 import { alsUhr, restzeit } from '../logik/timer'
 import { zumStart } from '../navigation'
 import { useSpeicher } from '../speicher'
+import { useJetzt } from '../uhr'
 import { Rahmen } from './Rahmen'
 
 export function Haengen() {
@@ -104,7 +105,7 @@ interface TimerProps {
 
 function Timer({ gestartet, schritt, beiNichtGeschafft }: TimerProps) {
   const { aendereHaenger } = useSpeicher()
-  const rest = restzeit(gestartet, useJetzt())
+  const rest = restzeit(gestartet, useJetzt(250))
 
   return (
     <>
@@ -137,19 +138,4 @@ function Timer({ gestartet, schritt, beiNichtGeschafft }: TimerProps) {
       </button>
     </>
   )
-}
-
-/** Aktuelle Uhrzeit, viermal pro Sekunde und sofort beim Zurückkehren in die App. */
-function useJetzt(): number {
-  const [jetzt, setJetzt] = useState(Date.now)
-  useEffect(() => {
-    const neu = () => setJetzt(Date.now())
-    const takt = setInterval(neu, 250)
-    document.addEventListener('visibilitychange', neu)
-    return () => {
-      clearInterval(takt)
-      document.removeEventListener('visibilitychange', neu)
-    }
-  }, [])
-  return jetzt
 }

@@ -268,9 +268,9 @@ textarea {
 
 .wahlen,
 .zeiten {
-  display: grid;
-  /* Vier nebeneinander. Bei großer Systemschrift bricht die Reihe um, statt Text abzuschneiden. */
-  grid-template-columns: repeat(auto-fit, minmax(4.6em, 1fr));
+  display: flex;
+  /* Bei großer Systemschrift bricht die Reihe um, nie ein Wort. */
+  flex-wrap: wrap;
   gap: 6px;
   margin: 0;
   padding: 0;
@@ -287,6 +287,13 @@ textarea {
   border-radius: 12px;
   background: var(--grund);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+.wahlen .wahl,
+.zeiten .wahl {
+  flex: 1 1 auto;
+  padding: 4px 6px;
 }
 
 .zeiten .wahl {
@@ -337,4 +344,92 @@ summary {
   clip-path: inset(50%);
   white-space: nowrap;
   appearance: none;
+}
+
+.stufen {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.stufen .wahl {
+  min-height: 52px;
+  font-size: 1.2rem;
+}
+
+.karte summary {
+  padding: 4px 0;
+}
+
+.fragen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+}
+
+.saetze {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.satz {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.verlauf {
+  margin: 8px 0 0;
+}
+
+.verlauf ol {
+  display: flex;
+  height: 160px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.verlauf li {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  min-width: 0;
+  font-size: 0.75rem;
+}
+
+.balkenwert {
+  font-weight: 700;
+}
+
+.balken {
+  width: 12px;
+  border-radius: 4px 4px 0 0;
+  background: var(--akzent);
+}
+
+.tageszahl {
+  align-self: stretch;
+  padding-top: 4px;
+  border-top: 1px solid var(--rand);
+  color: var(--leise);
+  text-align: center;
+}
+
+.tageszahl.heute {
+  color: var(--text);
+  font-weight: 700;
 }
